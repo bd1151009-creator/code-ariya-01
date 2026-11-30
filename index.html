@@ -1,250 +1,482 @@
 <!DOCTYPE html>
-<html lang="zh-TW" class="scroll-smooth">
+<html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>曹亦天 | 個人主頁</title>
-    <!-- Tailwind CSS CDN -->
+
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons CDN -->
+
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        vibrantYellow: '#FFD026',
-                        vibrantCoral: '#FF5E7E',
-                        vibrantBlue: '#3B82F6',
-                        vibrantCyan: '#06B6D4',
-                        darkText: '#1E1B4B',
-                        lightBg: '#FAFAFF',
+                        pink: {
+                            pastel: '#F9DCE8',
+                            light: '#FFF0F5',
+                            deep: '#E99BBE'
+                        },
+                        purple: {
+                            pastel: '#E9DDF8',
+                            light: '#F6F0FF',
+                            deep: '#A88BC9'
+                        },
+                        darkText: '#594665',
+                        cream: '#FFFAFC'
                     },
                     fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'Noto Sans TC', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'Noto Sans TC', 'sans-serif']
                     }
                 }
             }
         }
     </script>
-    
+
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
-            background-color: #FAFAFF;
-            color: #1E1B4B;
+            background: #FFF8FC;
+            color: #594665;
         }
 
-        /* Vibrant Gradients & Blobs */
-        .bg-vibrant-gradient {
-            background: linear-gradient(135deg, #FFF6D6 0%, #FFE5EC 50%, #E0F2FE 100%);
+        /* Background */
+        .pastel-background {
+            background:
+                radial-gradient(circle at 10% 10%, #FCE4EF 0%, transparent 35%),
+                radial-gradient(circle at 90% 20%, #EDE2FA 0%, transparent 35%),
+                radial-gradient(circle at 50% 100%, #FCEAF3 0%, transparent 40%),
+                #FFF8FC;
         }
 
+        /* Gradient Text */
         .gradient-text {
-            background: linear-gradient(135deg, #FF3366 0%, #FF6B00 50%, #3B82F6 100%);
+            background: linear-gradient(120deg, #E58FB5, #A88BC9);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        .avatar-gradient-ring {
-            background: linear-gradient(45deg, #FF5E7E, #FFD026, #06B6D4);
-            background-size: 200% 200%;
-            animation: gradientMove 4s ease infinite;
-        }
-
-        @keyframes gradientMove {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        /* Glassmorphism Card */
+        /* Glass Card */
         .glass-card {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(16px);
-            border: 2px solid rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(15px);
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 8px 28px rgba(184, 145, 190, 0.12);
+        }
+
+        /* Avatar Ring */
+        .avatar-gradient-ring {
+            background: linear-gradient(135deg, #F5B6D0, #C9B2EB, #F8D5E5);
+            padding: 4px;
+            border-radius: 50%;
+            box-shadow: 0 5px 18px rgba(207, 155, 196, 0.25);
+        }
+
+        /* Hover Animation */
+        .cute-card {
+            transition: all 0.3s ease;
+        }
+
+        .cute-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(184, 145, 190, 0.18);
+        }
+
+        /* Floating Decorations */
+        .decoration {
+            position: absolute;
+            pointer-events: none;
+            user-select: none;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        /* Toast */
+        #toast {
+            transition: all 0.3s ease;
+        }
+
+        .contact-button {
+            transition: all 0.2s ease;
+        }
+
+        .contact-button:hover {
+            transform: scale(1.04);
+        }
+
+        ::selection {
+            background: #F5C6DC;
+            color: #594665;
         }
     </style>
 </head>
-<body class="antialiased min-h-screen bg-vibrant-gradient relative overflow-x-hidden selection:bg-vibrantYellow selection:text-darkText flex flex-col justify-between">
 
-    <!-- Notification Toast -->
-    <div id="toast" class="fixed bottom-6 right-6 transform translate-y-24 opacity-0 transition-all duration-300 z-50 flex items-center gap-3 bg-darkText text-white px-5 py-3 rounded-2xl shadow-2xl">
-        <div class="w-7 h-7 rounded-full bg-emerald-400 flex items-center justify-center text-darkText font-bold text-xs">✓</div>
-        <span id="toast-msg" class="text-sm font-semibold">已成功複製！</span>
+<body class="pastel-background min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- Notification -->
+    <div id="toast"
+        class="fixed bottom-6 right-6 translate-y-24 opacity-0 z-50 flex items-center gap-3 bg-[#695477] text-white px-5 py-3 rounded-2xl shadow-xl">
+        <div class="w-7 h-7 rounded-full bg-[#D9F2DE] text-green-700 flex items-center justify-center font-bold">
+            ✓
+        </div>
+        <span id="toast-msg" class="text-sm font-semibold">
+            已成功複製！
+        </span>
     </div>
 
-    <!-- Main Container -->
-    <main class="max-w-2xl mx-auto px-6 py-12 w-full flex-grow flex flex-col justify-center">
+    <!-- Decorative Background Characters -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <span class="decoration text-3xl top-[8%] left-[5%]">🌷</span>
+        <span class="decoration text-2xl top-[18%] right-[7%]" style="animation-delay:1s">✨</span>
+        <span class="decoration text-3xl bottom-[18%] left-[4%]" style="animation-delay:2s">🐻</span>
+        <span class="decoration text-2xl bottom-[10%] right-[6%]" style="animation-delay:1.5s">🎀</span>
+        <span class="decoration text-xl top-[48%] right-[3%]" style="animation-delay:0.5s">♡</span>
+        <span class="decoration text-xl top-[65%] left-[8%]" style="animation-delay:2.5s">⭐</span>
+    </div>
 
-        <!-- PROFILE HERO CARD -->
-        <div class="glass-card rounded-3xl p-8 sm:p-10 shadow-xl shadow-indigo-100/50 mb-6 text-center relative overflow-hidden">
-            <!-- Decorative Color Glow -->
-            <div class="absolute -top-12 -right-12 w-36 h-36 bg-vibrantYellow/40 rounded-full blur-2xl pointer-events-none"></div>
-            <div class="absolute -bottom-12 -left-12 w-36 h-36 bg-vibrantCoral/30 rounded-full blur-2xl pointer-events-none"></div>
+    <!-- Main Content -->
+    <main class="relative z-10 max-w-2xl mx-auto px-5 py-12 w-full flex-grow flex flex-col justify-center">
 
-            <!-- PHOTO PLACEHOLDER (個人照片位置) -->
+        <!-- Cute Header -->
+        <div class="text-center mb-6">
+            <div class="inline-flex items-center gap-3 bg-white/80 border border-pink-100 px-5 py-2 rounded-full shadow-sm">
+                <span>🐰</span>
+                <span class="text-xs font-bold tracking-widest text-[#A88BC9]">
+                    WELCOME TO MY WORLD
+                </span>
+                <span>🐱</span>
+            </div>
+        </div>
+
+        <!-- PROFILE CARD -->
+        <section class="glass-card rounded-[32px] p-8 sm:p-10 mb-6 text-center relative overflow-hidden">
+
+            <!-- Decorations -->
+            <div class="absolute -top-10 -right-8 text-6xl opacity-20">🌸</div>
+            <div class="absolute -bottom-8 -left-5 text-6xl opacity-20">☁️</div>
+            <div class="absolute top-8 left-7 text-xl">✧</div>
+            <div class="absolute bottom-8 right-7 text-xl">♡</div>
+
+            <!-- Avatar -->
             <div class="relative w-32 h-32 sm:w-36 sm:h-36 mx-auto mb-6 group">
-                <div class="absolute inset-0 rounded-full avatar-gradient-ring p-1 shadow-lg shadow-pink-500/20">
-                    <div class="w-full h-full rounded-full bg-white overflow-hidden relative">
-                        <!-- 預設占位圖片 (可直接將 src 替換為您的照片 URL) -->
-                        <img id="avatar-img" src="ariya2.jpg" alt="曹亦天的大頭照" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+
+                <div class="avatar-gradient-ring w-full h-full">
+                    <div class="w-full h-full rounded-full bg-white overflow-hidden">
+                        <img
+                            id="avatar-img"
+                            src="ariya.png"
+                            alt="個人照片"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
                     </div>
                 </div>
-                <!-- 提示標籤 (滑鼠懸停時顯示) -->
-                <div class="absolute inset-0 bg-darkText/60 rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white text-xs font-semibold p-2">
-                    <i class="fa-solid fa-camera text-base mb-1"></i>
-                    <span>替換照片</span>
+
+                <!-- Small Cartoon -->
+                <div class="absolute -bottom-3 -right-4 text-4xl drop-shadow-sm">
+                    🐰
+                </div>
+
+                <div class="absolute -top-3 -left-3 text-2xl">
+                    ✨
+                </div>
+
+                <!-- Hover Text -->
+                <div class="absolute inset-0 bg-[#594665]/60 rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-semibold">
+                    <span>📷 替換照片</span>
                 </div>
             </div>
 
-            <!-- Name & Department -->
-            <h1 class="text-3xl sm:text-4xl font-black text-darkText tracking-tight mb-2">
-                曹亦天 <span class="text-xs font-bold px-3 py-1 bg-vibrantYellow/60 text-darkText rounded-full uppercase tracking-wider align-middle">Yi-Tian</span>
+            <!-- Name -->
+            <h1 class="text-3xl sm:text-4xl font-black tracking-tight mb-3">
+                <span class="gradient-text">曹亦天</span>
+                <span class="text-xs font-bold px-3 py-1 bg-pink-100 text-[#B77C9D] rounded-full align-middle">
+                    Yi-Tian
+                </span>
             </h1>
-            <p class="text-sm font-bold text-vibrantBlue mb-6 flex items-center justify-center gap-1.5">
+
+            <!-- School -->
+            <p class="text-sm font-bold text-[#A88BC9] mb-6 flex items-center justify-center gap-2">
                 <i class="fa-solid fa-graduation-cap"></i>
                 <span>黎明技術學院 數位多媒體系</span>
             </p>
 
-            <!-- Bio Quote -->
-            <div class="bg-white/80 border border-indigo-50 p-4 sm:p-5 rounded-2xl shadow-inner max-w-md mx-auto">
-                <p class="text-sm sm:text-base font-semibold text-darkText/80 leading-relaxed">
+            <!-- Introduction -->
+            <div class="bg-[#FFF5FA] border border-pink-100 p-5 rounded-2xl max-w-md mx-auto relative">
+                <span class="absolute -top-3 left-5 text-xl">🌷</span>
+                <p class="text-sm sm:text-base font-semibold text-[#806B8A] leading-relaxed">
                     「喜歡簡單的生活，也希望每天都能學習新的知識，讓自己變得更好。」
                 </p>
+                <span class="absolute -bottom-3 right-5 text-xl">💗</span>
             </div>
-        </div>
 
-        <!-- SKILLS & INTERESTS GRID -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-            <!-- Skill: Drawing -->
-            <div class="glass-card p-6 rounded-3xl shadow-lg shadow-indigo-100/50 flex items-center gap-4 hover:-translate-y-1 transition-transform">
-                <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-vibrantCoral to-amber-400 text-white flex items-center justify-center text-2xl shadow-md shadow-pink-500/20 flex-shrink-0">
+            <!-- Small Labels -->
+            <div class="flex justify-center gap-2 mt-5 flex-wrap">
+                <span class="bg-pink-50 text-[#C47FA2] px-3 py-1 rounded-full text-xs font-bold">
+                    🌸 Dream
+                </span>
+                <span class="bg-purple-50 text-[#9678B5] px-3 py-1 rounded-full text-xs font-bold">
+                    ✨ Create
+                </span>
+                <span class="bg-blue-50 text-[#779FC7] px-3 py-1 rounded-full text-xs font-bold">
+                    ☁️ Learn
+                </span>
+            </div>
+        </section>
+
+        <!-- SKILLS & INTERESTS -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+
+            <!-- Skill -->
+            <div class="glass-card cute-card p-6 rounded-3xl flex items-center gap-4 relative overflow-hidden">
+
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#F5B6D0] to-[#E9A4C2] text-white flex items-center justify-center text-2xl shadow-md flex-shrink-0">
                     <i class="fa-solid fa-palette"></i>
                 </div>
-                <div>
-                    <span class="text-xs font-bold text-vibrantCoral tracking-wider uppercase block">Core Skill</span>
-                    <h3 class="text-lg font-black text-darkText">專長技能：畫畫</h3>
-                    <p class="text-xs text-darkText/60 font-medium">繪圖創作與視覺表現</p>
+
+                <div class="relative z-10">
+                    <span class="text-xs font-bold text-[#D18AAE] tracking-wider uppercase">
+                        Core Skill
+                    </span>
+                    <h3 class="text-lg font-black text-[#695477]">
+                        專長技能：畫畫
+                    </h3>
+                    <p class="text-xs text-[#A38EAC] font-medium">
+                        繪圖創作與視覺表現
+                    </p>
                 </div>
+
+                <span class="absolute bottom-1 right-3 text-2xl opacity-30">🎨</span>
             </div>
 
             <!-- Interests -->
-            <div class="glass-card p-6 rounded-3xl shadow-lg shadow-indigo-100/50 flex items-center gap-4 hover:-translate-y-1 transition-transform">
-                <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-vibrantBlue to-vibrantCyan text-white flex items-center justify-center text-2xl shadow-md shadow-blue-500/20 flex-shrink-0">
-                    <i class="fa-solid fa-sparkles"></i>
+            <div class="glass-card cute-card p-6 rounded-3xl flex items-center gap-4 relative overflow-hidden">
+
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#C8B2E9] to-[#A88BC9] text-white flex items-center justify-center text-2xl shadow-md flex-shrink-0">
+                    <i class="fa-solid fa-heart"></i>
                 </div>
-                <div class="w-full">
-                    <span class="text-xs font-bold text-vibrantBlue tracking-wider uppercase block">Interests</span>
-                    <h3 class="text-base font-black text-darkText mb-1">日常興趣</h3>
+
+                <div class="w-full relative z-10">
+                    <span class="text-xs font-bold text-[#A88BC9] tracking-wider uppercase">
+                        Interests
+                    </span>
+                    <h3 class="text-base font-black text-[#695477] mb-2">
+                        日常興趣
+                    </h3>
+
                     <div class="flex flex-wrap gap-1.5">
-                        <span class="text-xs font-bold px-2.5 py-0.5 bg-indigo-50 text-vibrantBlue rounded-md">學習中文</span>
-                        <span class="text-xs font-bold px-2.5 py-0.5 bg-indigo-50 text-vibrantBlue rounded-md">聽音樂</span>
-                        <span class="text-xs font-bold px-2.5 py-0.5 bg-indigo-50 text-vibrantBlue rounded-md">睡覺</span>
+                        <span class="text-xs font-bold px-2.5 py-1 bg-purple-50 text-[#9678B5] rounded-lg">
+                            學習中文
+                        </span>
+                        <span class="text-xs font-bold px-2.5 py-1 bg-pink-50 text-[#C47FA2] rounded-lg">
+                            聽音樂
+                        </span>
+                        <span class="text-xs font-bold px-2.5 py-1 bg-blue-50 text-[#779FC7] rounded-lg">
+                            睡覺
+                        </span>
                     </div>
                 </div>
-            </div>
-        </div>
 
-        <!-- CONTACT LINKS -->
-        <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-xl shadow-indigo-100/50">
-            <h2 class="text-xs font-extrabold tracking-widest text-darkText/50 uppercase mb-4 text-center">聯絡方式 Contact</h2>
-            
+                <span class="absolute bottom-1 right-2 text-2xl opacity-30">🐱</span>
+            </div>
+
+        </section>
+
+        <!-- CONTACT CARD -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+
+            <div class="absolute top-3 right-5 text-2xl opacity-50">🎀</div>
+
+            <div class="text-center mb-6">
+                <span class="text-xl">💌</span>
+                <h2 class="text-sm font-extrabold tracking-widest text-[#A88BC9] uppercase mt-1">
+                    聯絡方式 Contact
+                </h2>
+                <p class="text-xs text-[#B7A6BD] mt-1">
+                    Let's stay connected ♡
+                </p>
+            </div>
+
             <div class="space-y-3">
+
                 <!-- Email -->
-                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-gray-100 hover:border-vibrantBlue/40 transition-colors">
+                <div class="flex items-center justify-between gap-2 p-3.5 rounded-2xl bg-white border border-pink-100 hover:border-pink-300 transition-colors">
+
                     <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-10 h-10 rounded-xl bg-red-100 text-red-500 flex items-center justify-center text-lg font-bold flex-shrink-0">
+                        <div class="w-10 h-10 rounded-xl bg-pink-100 text-[#D783A9] flex items-center justify-center text-lg flex-shrink-0">
                             <i class="fa-solid fa-envelope"></i>
                         </div>
+
                         <div class="min-w-0">
-                            <p class="text-xs text-darkText/50 font-bold">Email</p>
-                            <p class="text-xs sm:text-sm font-bold text-darkText truncate">bd1151009@venus.lit.edu.tw</p>
+                            <p class="text-xs text-[#B7A6BD] font-bold">Email</p>
+                            <p class="text-xs sm:text-sm font-bold text-[#695477] truncate">
+                                bd1151009@venus.lit.edu.tw
+                            </p>
                         </div>
                     </div>
-                    <button onclick="copyToClipboard('bd1151009@venus.lit.edu.tw', 'Email 已複製！')" class="px-3.5 py-1.5 rounded-xl bg-vibrantBlue text-white text-xs font-bold hover:bg-blue-600 transition-colors flex-shrink-0">
+
+                    <button
+                        onclick="copyToClipboard('bd1151009@venus.lit.edu.tw', 'Email 已複製！')"
+                        class="contact-button px-3.5 py-2 rounded-xl bg-[#E9B1CB] text-white text-xs font-bold flex-shrink-0">
                         複製
                     </button>
                 </div>
 
-                <!-- Line ID -->
-                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-gray-100 hover:border-emerald-400/40 transition-colors">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl font-bold flex-shrink-0">
+                <!-- LINE -->
+                <div class="flex items-center justify-between gap-2 p-3.5 rounded-2xl bg-white border border-purple-100 hover:border-purple-300 transition-colors">
+
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl bg-purple-100 text-[#9678B5] flex items-center justify-center text-xl flex-shrink-0">
                             <i class="fa-brands fa-line"></i>
                         </div>
-                        <div>
-                            <p class="text-xs text-darkText/50 font-bold">Line ID</p>
-                            <p class="text-xs sm:text-sm font-bold text-darkText">areeyaa_2</p>
+
+                        <div class="min-w-0">
+                            <p class="text-xs text-[#B7A6BD] font-bold">Line ID</p>
+                            <p class="text-xs sm:text-sm font-bold text-[#695477]">
+                                areeyaa_2
+                            </p>
                         </div>
                     </div>
-                    <button onclick="copyToClipboard('areeyaa_2', 'Line ID 已複製！')" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 text-white text-xs font-bold hover:bg-emerald-600 transition-colors flex-shrink-0">
+
+                    <button
+                        onclick="copyToClipboard('areeyaa_2', 'Line ID 已複製！')"
+                        class="contact-button px-3.5 py-2 rounded-xl bg-[#A88BC9] text-white text-xs font-bold flex-shrink-0">
                         複製
                     </button>
                 </div>
 
                 <!-- Instagram -->
-                <a href="https://instagram.com/jan212550" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-gray-100 hover:border-pink-400/40 transition-colors group">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-pink-100 text-pink-500 flex items-center justify-center text-xl font-bold flex-shrink-0">
+                <a
+                    href="https://instagram.com/jan212550"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex items-center justify-between gap-2 p-3.5 rounded-2xl bg-white border border-pink-100 hover:border-pink-300 transition-colors group">
+
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl bg-pink-100 text-[#D783A9] flex items-center justify-center text-xl flex-shrink-0">
                             <i class="fa-brands fa-instagram"></i>
                         </div>
+
                         <div>
-                            <p class="text-xs text-darkText/50 font-bold">Instagram</p>
-                            <p class="text-xs sm:text-sm font-bold text-darkText">@jan212550</p>
+                            <p class="text-xs text-[#B7A6BD] font-bold">Instagram</p>
+                            <p class="text-xs sm:text-sm font-bold text-[#695477]">
+                                @jan212550
+                            </p>
                         </div>
                     </div>
-                    <span class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xs font-bold group-hover:opacity-90 transition-opacity flex items-center gap-1 flex-shrink-0">
-                        <span>開啟</span>
+
+                    <span class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#E9A5C5] to-[#B69BD8] text-white text-xs font-bold flex items-center gap-1 flex-shrink-0 group-hover:opacity-80 transition-opacity">
+                        開啟
                         <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                     </span>
                 </a>
+
             </div>
+        </section>
+
+        <!-- Bottom Decoration -->
+        <div class="text-center mt-7">
+            <span class="text-2xl">🐻 🌷 🐰</span>
+            <p class="text-xs text-[#B7A6BD] mt-2 font-semibold">
+                Thank you for visiting my little world ♡
+            </p>
         </div>
 
     </main>
 
     <!-- FOOTER -->
-    <footer class="py-6 text-center text-xs font-semibold text-darkText/40">
-        <p>© <span id="year"></span> 曹亦天 ‧ Personal Card</p>
+    <footer class="relative z-10 py-6 text-center text-xs font-semibold text-[#B7A6BD]">
+        <p>
+            © <span id="year"></span> 曹亦天
+            <span class="text-[#E5A8C4]">♡</span>
+            Personal Card
+        </p>
     </footer>
 
-    <!-- JavaScript Logic -->
+    <!-- JavaScript -->
     <script>
-        // Set dynamic year
-        document.getElementById('year').textContent = new Date().getFullYear();
+        // Dynamic Year
+        document.getElementById('year').textContent =
+            new Date().getFullYear();
 
-        // Clipboard Copy Helper
-        function copyToClipboard(text, successMessage) {
-            const tempInput = document.createElement('textarea');
-            tempInput.value = text;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
+        // Copy to Clipboard
+        async function copyToClipboard(text, successMessage) {
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    const tempInput = document.createElement('textarea');
+                    tempInput.value = text;
+                    tempInput.style.position = 'fixed';
+                    tempInput.style.opacity = '0';
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
 
-            showToast(successMessage);
+                    const success = document.execCommand('copy');
+                    document.body.removeChild(tempInput);
+
+                    if (!success) throw new Error('Copy failed');
+                }
+
+                showToast(successMessage);
+            } catch (error) {
+                showToast('複製失敗，請手動複製');
+            }
         }
 
-        // Custom Notification Toast
+        // Toast Notification
+        let toastTimer;
+
         function showToast(message) {
             const toast = document.getElementById('toast');
             const toastMsg = document.getElementById('toast-msg');
-            
-            toastMsg.textContent = message;
-            toast.classList.remove('translate-y-24', 'opacity-0');
-            toast.classList.add('translate-y-0', 'opacity-100');
 
-            setTimeout(() => {
-                toast.classList.remove('translate-y-0', 'opacity-100');
-                toast.classList.add('translate-y-24', 'opacity-0');
+            toastMsg.textContent = message;
+
+            toast.classList.remove(
+                'translate-y-24',
+                'opacity-0'
+            );
+
+            toast.classList.add(
+                'translate-y-0',
+                'opacity-100'
+            );
+
+            clearTimeout(toastTimer);
+
+            toastTimer = setTimeout(() => {
+                toast.classList.remove(
+                    'translate-y-0',
+                    'opacity-100'
+                );
+
+                toast.classList.add(
+                    'translate-y-24',
+                    'opacity-0'
+                );
             }, 2500);
         }
     </script>
+
 </body>
 </html>
